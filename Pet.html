@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="ta">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hero with navbar overlay</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    <style>
+        /* no media-queries */
+        body {
+            margin: 0;
+        }
+
+        .lead {
+            z-index: 40;
+        }
+
+        .hero-bg {
+            background-image: url('image3/yellow.png');
+            height: 750px;
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            position: relative;
+            overflow: visible;
+        }
+
+        /* navbar overlay sits on top of hero */
+        .overlay-navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 30;
+            background: transparent;/* keep transparent so background shows through */
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .navbar {
+            background-color: #DAA000 !important;
+            position: relative;
+            z-index: 10;
+        }
+
+        
+        .navbar-brand img {
+            height: 45px !important;
+        }
+
+        .hero-inner {
+            min-height: 520px;
+            padding-top: 80px;
+            position: relative;
+            z-index: 20;/
+        }
+
+
+
+        .dog-lg {
+            position: absolute;
+            right: 6%;
+            bottom: 50px;
+            width: 420px;
+            z-index: 10; 
+        }
+
+       
+        .dog-sm {
+            position: absolute;
+            right: 10%;
+            bottom: 200px;
+            width: 230px;
+            z-index: 1;
+            opacity: 1;
+        }
+
+        .navbar-brand span {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .navbar-brand small {
+            font-size: 12px;
+            color: #fff;
+            opacity: .8;
+        }
+
+        .slide2-section {
+  background-image: url('image3/slide2.png'); 
+  background-size: cover;
+  background-position: center;
+  color: #222;
+  position: relative;
+  overflow: visible;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.slide2-section .h1 {
+     color: #1f2937;
+     } 
+     
+.slide2-section .lead {
+     color: #4a5568; 
+    }
+
+.accent-square {
+  width: 150px;
+  height: 150px;
+  background: #F6B800;
+  border-radius: 4px;
+  z-index: 0;
+  right: 64%;
+  bottom: 6%;
+  transform: translate(10%, 20%);
+}
+
+
+.video-thumb-wrapper {
+  width: 320px;         
+  max-width: 90%;
+  aspect-ratio: 1 / 1;    
+  overflow: visible;
+}
+
+.thumb-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.play-btn {
+  width: 64px;
+  height: 64px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  z-index: 20;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+.slide2-section .container,
+.slide2-section .row {
+     position: relative; 
+     z-index: 30; 
+    }
+
+.service-img{
+  width: 100%;
+  height: 180px;          
+  object-fit: cover;     
+  border-radius: 6px;
+  background: #fff;
+  padding: 6px;
+}
+
+.slide3-section{
+  background-image: url('image3/slide3.png');
+  background-size: cover;
+  background-position: center;
+  padding: 80px 0;
+}
+
+.slide3-section p{
+    color: #fff !important;
+}
+
+.service-card h5,
+.service-card p{
+  white-space: normal;    
+  word-break: break-word;  
+  overflow-wrap: break-word;
+}
+
+
+.service-card img{
+  border-radius: 6px;
+  padding: 6px;
+}
+
+.service-card p{
+    color: white !important;
+}
+
+   .slide4-section {
+  background-image: url('image3/slide2.png'); 
+  background-size: cover;
+  background-position: center;
+  color: #222;
+  position: relative;
+  overflow: visible;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.slide4-section .h1 {
+     color: #1f2937; 
+    }
+    
+.slide4-section .lead {
+     color: #4a5568;
+    }
+
+.accent-square {
+  width: 150px;
+  height: 150px;
+  background: #F6B800; 
+  border-radius: 4px;
+  z-index: 0;
+  right: 64%;
+  bottom: 6%;
+  transform: translate(10%, 20%);
+}
+
+/* wrapper to keep the thumbnail positioned */
+.video-thumb-wrapper {
+  width: 320px;           
+  max-width: 90%;
+  aspect-ratio: 1 / 1;    
+  overflow: visible;
+}
+
+.thumb-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+
+.play-btn {
+  width: 64px;
+  height: 64px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  z-index: 20;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+.slide4-section .container,
+.slide4-section .row {
+     position: relative; 
+     z-index: 30; 
+    }
+
+    .slide5-section{
+  background-image: url('image3/yellow.png');
+  background-size: cover;
+  background-position: center;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.price-card img{
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.old-price{
+  text-decoration: line-through;
+  opacity: .6;
+  margin-right: 8px;
+}
+
+.new-price{
+  font-weight: 700;
+}
+
+.buy-btn{
+  background:#00C8E5;
+  color:#fff;
+  border-radius: 30px;
+  padding: 8px 26px;
+  border: none;
+}
+
+.slide6-section{
+  background-image: url('image3/slide2.png');
+  background-size: cover;
+  background-position: center;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.team-card img{
+  border-radius: 4px;
+}
+
+.team-name{
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.team-role{
+  font-size: 13px;
+  letter-spacing: 1px;
+  opacity: .7;
+}
+
+.team-social i{
+  width: 32px;
+  height: 32px;
+  background: #F6B800;
+  color: #fff;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  margin: 0 4px;
+}
+
+.slide7-section{
+    background-image: url('image3/slide7.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    padding: 100px 0;
+}
+
+.slide7-section::before{
+    content:"";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.slide7-section .container{
+    position: relative;
+    z-index: 2;
+}
+
+.stat-icon{
+    font-size: 48px;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.stat-number{
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.stat-text{
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.slide8-section{
+    background-image: url('image3/slide2.png');
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0;
+}
+
+.post-card{
+    border-radius: 4px;
+    overflow: hidden;
+    height: 100%;
+}
+
+.post-card img{
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+}
+
+.post-body{
+    padding: 20px;
+}
+
+.post-title{
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.post-date{
+    font-size:13px;
+    color: #00C8E5;
+    font-weight: 600px;
+    margin-bottom: 10px;
+}
+
+.post-text{
+    font-size: 14px;
+    color: #555;
+}
+
+.read-more{
+    color: #00C8E5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.footer-section{
+  background-image: url('image3/foot.png');
+  background-size: cover;
+  background-position: center;
+  padding: 80px 0;
+  color: #fff;
+}
+
+.footer-title{
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.footer-list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-list li{
+  margin-bottom: 8px;
+  font-size: 14px;
+  opacity: .85;
+}
+
+/* subscribe box */
+.subscribe-box{
+  display: flex;
+  margin-top: 20px;
+   width: 300px;   /* 👈 inga adjust panniko */
+  max-width: 100%;
+}
+
+.subscribe-box input{
+  flex: 1;
+  border: none;
+  padding: 12px 10px;
+  outline: none;
+  background: #F6B800 !important;
+}
+
+.subscribe-btn{
+  background: #00C8E5;
+  border: none;
+  width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+}
+
+/* social icons */
+.footer-social{
+  margin-top: 20px;
+}
+
+.footer-social i{
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+   
+    <section class="hero-bg">
+        <!--Navbar-->
+        <nav class="navbar navbar-expand-sm navbar-warning bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand text-white d-flex align-items-center gap-2" href="#">
+                    <img src="image3/logo3.png" style="height: 55px;">
+
+                    <div class="d-flex flex-column lh-1">
+                        <span class="fw-bold">Company Logo</span>
+                        <small>Lorem, ipsum. available</small>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mynavbar">
+                    <ul class="navbar-nav me-auto align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="javascript:void(0)">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="javascript:void(0)">Product</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="javascript:void(0)">Promo</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="javascript:void(0)">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="javascript:void(0)">Contact</a>
+                        </li>
+                    </ul>
+                    <form class="d-flex">
+                        <input class="form-control me-2" type="text" placeholder="Search">
+                        <button class="btn btn-primary d-flex align-items-center justify-content-center"
+                            style="background:#00C8E5" type="button">
+                            <i class="bi bi-search"></i></button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero content -->
+        <div class="container hero-inner d-flex align-items-center">
+            <div class="row w-100 align-items-center">
+                <!-- Left: text -->
+                <div class="col-12 col-md-7 col-lg-6 text-white">
+                    <h1 class="display-5 fw-bold">First I wanted to be<br>a veterinarian</h1>
+                    <p class="lead mt-3">
+                        Lorem Ipsum available but the majority have suffered alteration in some form, by injected humour
+                        randomised words.
+                    </p>
+                    <div class="mt-4 d-flex gap-2">
+                        <a class="btn btn-primary px-4" style="background:#00C8E5" href="#">Contact Us</a>
+                        <a class="btn btn-outline-light px-4" href="#">Our Service</a>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+
+        <!-- dog img -->
+        <img src="image3/dog.png" alt="dog large" class="d-none d-lg-block dog-lg img-fluid">
+
+        <img src="image3/dog.png" alt="dog small" class="d-block d-lg-none dog-sm img-fluid">
+
+    </section>
+
+
+    <section class="slide2-section position-relative" aria-label="feature section">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <!-- Left: text -->
+      <div class="col-12 col-md-7">
+        <h2 class="h1 fw-bold mb-3">As a veterinarian and<br>lover of animals.</h2>
+        <p class="lead mb-4" style="max-width:560px;">
+          Lorem Ipsum available but the majority have suffered alteration in some form, by humour randomised words.
+        </p>
+
+        <a class="btn btn-warning px-4 py-2 mb-1" href="#" style="background:#F6B800; border-color:#F6B800;">
+          Our Service
+        </a>
+      </div>
+
+      <!-- Right: video/illustration with accent squares -->
+      <div class="col-12 col-md-5 position-relative d-flex justify-content-center">
+       
+        <div class="accent-square position-absolute d-none d-md-block" aria-hidden="true"></div>
+
+       
+        <div class="video-thumb-wrapper position-relative">
+          <img src="image3/slide002.png" alt="video thumbnail" class="img-fluid rounded">
+         
+          <div class="thumb-overlay position-absolute"></div>
+
+          <!-- play button (center) -->
+          <button class="play-btn position-absolute d-flex align-items-center justify-content-center" aria-label="Play">
+            <i class="bi bi-play-fill" style="font-size:1.25rem; color:#F6B800;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide3-section text-center">
+  <div class="container py-5">
+
+    <!-- Title -->
+    <h2 class="fw-bold text-white mb-3">Title Here</h2>
+    <p class="text-white-50 mb-5 text-wrap">
+      Lorem Ipsum available, but the majority have suffered alteration in some form.
+    </p>
+    <!-- Cards -->
+    <div class="row g-4 justify-content-center">
+
+      <!-- Card 1 -->
+      <div class="col-12 col-md-4">
+        <div class="service-card">
+          <img id="slide3-img" src="image3/slide3.01.png" class="img-fluid mb-3" alt="">
+          <h5 class="fw-bold text-white">Veterinarian</h5>
+          <p class="text-white-50 small text-wrap">
+            Lorem ipsum available, but the majority have suffered alteration in some.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-md-4">
+        <div class="service-card">
+          <img src="image3/slide3.02.png" class="img-fluid mb-3" alt="">
+          <h5 class="fw-bold text-white">Vaccination Care</h5>
+          <p class="text-white-50 small text-wrap">
+            Lorem ipsum available, but the majority have suffered alteration in some.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-md-4">
+        <div class="service-card">
+          <img src="image3/slide3.03.png" class="img-fluid mb-3" alt="">
+          <h5 class="fw-bold text-white">Dental Care</h5>
+          <p class="text-white-50 small text-wrap">
+            Lorem ipsum available, but the majority have suffered alteration in some.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+ <section class="slide4-section position-relative">
+  <div class="container py-5">
+    <div class="row align-items-center">
+
+      
+      <div class="col-12 col-md-5
+                  order-2 order-md-1
+                  position-relative d-flex justify-content-center">
+
+        <div class="accent-square position-absolute d-none d-md-block"></div>
+
+        <div class="video-thumb-wrapper position-relative">
+          <img src="image3/slide4.png" class="img-fluid rounded" alt="">
+          <div class="thumb-overlay position-absolute"></div>
+
+          <button class="play-btn position-absolute d-flex align-items-center justify-content-center">
+            <i class="bi bi-play-fill" style="color:#F6B800"></i>
+          </button>
+        </div>
+      </div>
+
+      
+      <div class="col-12 col-md-7
+                  order-1 order-md-2 ps-5">
+
+        <h2 class="h1 fw-bold mb-3">
+          As a veterinarian and<br>lover of animals.
+        </h2>
+
+        <p class="lead mb-4" style="max-width:560px;">
+          Lorem Ipsum available but the majority have suffered alteration in some form,
+          by humour randomised words.
+        </p>
+
+        <a class="btn btn-warning px-4 py-2 mb-1"
+           style="background:#F6B800;border-color:#F6B800;">
+          Our Service
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="slide5-section">
+  <div class="container">
+
+    <!-- Title -->
+    <h2 class="fw-bold text-white mb-2">Title Here</h2>
+    <p class="text-white mb-5">
+      Lorem Ipsum available, but the majority have suffered alteration in some form.
+    </p>
+
+    <!-- Cards -->
+    <div class="row g-4 justify-content-center">
+
+      <!-- Card 1 -->
+      <div class="col-12 col-md-4">
+        <div class="price-card">
+          <img src="image3/card1.png" class="img-fluid mb-3" alt="">
+          <p class="text-white fs-5 mb-2">
+            <span class="old-price">$50</span>
+            <span class="new-price">$30</span>
+          </p>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-md-4">
+        <div class="price-card">
+          <img src="image3/card2.png" class="img-fluid mb-3" alt="">
+          <p class="text-white fs-5 mb-2">
+            <span class="old-price">$40</span>
+            <span class="new-price">$25</span>
+          </p>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-md-4">
+        <div class="price-card">
+          <img src="image3/card3.png" class="img-fluid mb-3" alt="">
+          <p class="text-white fs-5 mb-2">
+            <span class="old-price">$45</span>
+            <span class="new-price">$20</span>
+          </p>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="slide6-section">
+  <div class="container">
+  
+    <h2 class="fw-bold mb-2">The vetcare team</h2>
+    <p class="mb-5">
+      Lorem Ipsum available, but the majority have suffered alteration in some form.
+    </p>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- Member 1 -->
+      <div class="col-12 col-md-4">
+        <div class="team-card">
+          <img src="image3/card001.png" class="img-fluid" alt="">
+          <h6 class="team-name">Jennifer Mullen</h6>
+          <div class="team-role">VETERINARY</div>
+
+          <div class="team-social mt-2">
+            <i class="bi bi-instagram"></i>
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-twitter"></i>
+            <i class="bi bi-whatsapp"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member 2 -->
+      <div class="col-12 col-md-4">
+        <div class="team-card">
+          <img src="image3/card002.png" class="img-fluid" alt="">
+          <h6 class="team-name">Sheeren Collins</h6>
+          <div class="team-role">ADMINISTRATION</div>
+
+          <div class="team-social mt-2">
+            <i class="bi bi-instagram"></i>
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-twitter"></i>
+            <i class="bi bi-whatsapp"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member 3 -->
+      <div class="col-12 col-md-4">
+        <div class="team-card">
+          <img src="image3/card003.png" class="img-fluid" alt="">
+          <h6 class="team-name">Jennifer Mullen</h6>
+          <div class="team-role">VETERINARY</div>
+
+          <div class="team-social mt-2">
+            <i class="bi bi-instagram"></i>
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-twitter"></i>
+            <i class="bi bi-whatsapp"></i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="slide7-section">
+    <div class="container">
+        <div class="row text-center justify-content-center gy-4">
+            
+            <div class="col-12 col-md-4">
+                <div class="stat-box">
+                    <i class="bi bi-heart-pulse stat-icon"></i>
+                    <h3 class="stat-number">+34793</h3>
+                    <p class="stat-text">Happy Clients</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="stat-box">
+                    <i class="fa-solid fa-stethoscope stat-icon"></i>
+                    <h3 class="stat-number">+45382</h3>
+                    <p class="stat-text">Department</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="stat-box">
+                     <i class="fa-solid fa-syringe stat-icon"></i>
+                    <h3 class="stat-number">+54762</h3>
+                    <p class="stat-text">Vaccinations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<section class="slide8-section">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Recent Posts</h2>
+      <p>Lorem Ipsum available, but the majority have suffered alteration in some form.</p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-12 col-md-4">
+        <div class="post-card">
+          <img src="image3/post1.png" alt="">
+          <div class="post-body">
+            <h6 class="post-title">As a veterinarian and lover of animals</h6>
+            <div class="post-date">FEBRUARY 09, 2020</div>
+            <p class="post-text">
+              Lorem ipsum available, but the majority have suffered alteration in some words which look.
+            </p>
+            <a href="#" class="read-more">Read More+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-md-4">
+        <div class="post-card">
+          <img src="image3/post2.png" alt="">
+          <div class="post-body">
+            <h6 class="post-title">As a veterinarian and lover of animals</h6>
+            <div class="post-date">FEBRUARY 10, 2020</div>
+            <p class="post-text">
+              Lorem ipsum available, but the majority have suffered alteration in some words which look.
+            </p>
+            <a href="#" class="read-more">Read More+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-md-4">
+        <div class="post-card">
+          <img src="image3/post3.png" alt="">
+          <div class="post-body">
+            <h6 class="post-title">As a veterinarian and lover of animals</h6>
+            <div class="post-date">FEBRUARY 11, 2020</div>
+            <p class="post-text">
+              Lorem ipsum available, but the majority have suffered alteration in some words which look.
+            </p>
+            <a href="#" class="read-more">Read More+</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer-section">
+  <div class="container">
+    <div class="row">
+
+      <!-- ABOUT -->
+      <div class="col-12 col-md-3">
+        <h5 class="footer-title">About</h5>
+        <ul class="footer-list">
+          <li>History</li>
+          <li>Our Team</li>
+          <li>Brand Guidelines</li>
+          <li>Terms & Condition</li>
+          <li>Privacy Policy</li>
+        </ul>
+      </div>
+
+      <!-- SERVICES -->
+      <div class="col-12 col-md-3">
+        <h5 class="footer-title">Services</h5>
+        <ul class="footer-list">
+          <li>How to Order</li>
+          <li>Our Product</li>
+          <li>Order Status</li>
+          <li>Promo</li>
+          <li>Payment Method</li>
+        </ul>
+      </div>
+
+      <!-- SUBSCRIBE -->
+      <div class="col-12 col-md-6">
+        <h5 class="footer-title">Title Here</h5>
+        <p style="opacity:.8">
+          Lorem Ipsum available, but the majority have suffered alteration in some form.
+        </p>
+
+        <!-- subscribe box -->
+        <div class="subscribe-box">
+          <input type="email" placeholder="">
+          <button class="subscribe-btn">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+
+        <!-- social icons -->
+        <div class="footer-social">
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-twitter"></i>
+          <i class="fa-brands fa-whatsapp"></i>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
